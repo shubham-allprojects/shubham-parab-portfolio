@@ -9,8 +9,8 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <section className="px-5 py-24 sm:px-8">
-      <div className="mx-auto max-w-xl text-center">
+    <section className="section-shell">
+      <div className="page-container max-w-xl text-center">
         <h1 className="text-3xl font-semibold">Something went wrong</h1>
         <p className="mt-3 text-text-secondary">
           The page could not be rendered. You can try again.

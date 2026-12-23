@@ -133,7 +133,7 @@ export function writeSectionHash(
   window.history.replaceState(window.history.state, "", nextUrl);
 }
 
-export function waitForSection(id: NavigationId, timeoutMs = 4000) {
+export function waitForSection(id: NavigationId, timeoutMs = 8000) {
   const existing = getSectionElement(id);
   if (existing) {
     return Promise.resolve(existing);

@@ -92,12 +92,12 @@ export function ContactForm() {
 
   return (
     <form
-      className="surface-card p-5 sm:p-6"
+      className="rounded-[var(--radius-lg)] border border-border bg-surface p-5 shadow-[var(--shadow-soft)] sm:p-7"
       onSubmit={handleFormSubmit}
       noValidate
       aria-busy={isSubmitting}
     >
-      <h3 className="text-xl font-semibold">Send a message</h3>
+      <h3 className="text-xl font-semibold tracking-tight">Send a message</h3>
       <p className="mt-2 text-sm leading-6 text-text-secondary">
         Recruiters and hiring managers can use this form or email directly.
       </p>
@@ -186,7 +186,7 @@ function Field({ label, error, id, ...props }: FieldProps) {
       </label>
       <input
         id={fieldId}
-        className="mt-2 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text disabled:opacity-60"
+        className="mt-2 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text transition-colors focus:border-accent disabled:opacity-60"
         {...props}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
@@ -217,7 +217,7 @@ function TextAreaField({ label, error, id, ...props }: TextAreaFieldProps) {
       <textarea
         id={fieldId}
         rows={5}
-        className="mt-2 min-h-28 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text disabled:opacity-60"
+        className="mt-2 min-h-28 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text transition-colors focus:border-accent disabled:opacity-60"
         {...props}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}

@@ -44,7 +44,7 @@ export function NavLinks({ activeId, onNavigate }: NavLinksProps) {
                 "relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
                 active
                   ? "bg-accent/12 font-medium text-accent"
-                  : "text-text-secondary hover:bg-surface hover:text-text",
+                  : "text-text-secondary hover:bg-surface/80 hover:text-text",
               )}
             >
               {active ? (

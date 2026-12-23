@@ -8,11 +8,11 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-bg-secondary">
       <div className="page-container flex flex-col gap-6 py-8">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="section-kicker">~/shubham-parab</p>
-            <p className="mt-2 text-lg font-semibold">{siteConfig.name}</p>
-            <p className="mt-1 max-w-md text-sm leading-6 text-text-secondary">
+            <p className="section-kicker">Full Stack Engineer</p>
+            <p className="mt-2 text-2xl font-semibold tracking-tight">{siteConfig.name}</p>
+            <p className="mt-2 max-w-md text-sm leading-6 text-text-secondary">
               Full Stack Developer focused on React, Next.js, Java, and enterprise
               application delivery.
             </p>
@@ -26,7 +26,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-text-secondary">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-secondary">
             {navigationItems.map((item) => (
               <li key={item.id}>
                 <SectionLink href={item.href} className="inline-flex min-h-11 items-center hover:text-accent">

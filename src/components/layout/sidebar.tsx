@@ -13,7 +13,7 @@ export function Sidebar() {
   const activeId = useActiveSection();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[var(--sidebar-width)] border-r border-border bg-bg-secondary/95 px-4 py-5 backdrop-blur-md lg:flex lg:flex-col">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[var(--sidebar-width)] border-r border-border bg-bg-secondary/92 px-4 pb-6 pt-11 backdrop-blur-md lg:flex lg:flex-col">
       <SectionLink href="/#home" className="block rounded-lg px-2 py-1">
         <p className="section-kicker">Portfolio</p>
         <p className="mt-2 text-base font-semibold tracking-tight text-text">

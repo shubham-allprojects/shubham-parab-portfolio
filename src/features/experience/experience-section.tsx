@@ -1,51 +1,61 @@
-import { Building, CalendarDays, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { experience } from "@/data/resume";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="section-shell">
+    <section id="experience" className="section-shell section-band">
       <div className="page-container">
         <SectionHeading
+          index="04"
           eyebrow="Experience"
           title="Career timeline"
           description="Roles, dates, and responsibilities are taken from the supplied resume."
         />
-        <ol className="relative mt-8 space-y-4 border-l border-border pl-6">
+
+        <ol className="mt-8 space-y-8">
           {experience.map((entry) => (
-            <li key={entry.id} className="relative">
-              <span className="absolute -left-[1.9rem] top-6 size-2.5 rounded-full bg-accent" />
-              <article className="surface-card p-5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold">{entry.company}</h3>
-                    <p className="mt-1 flex items-center gap-2 text-sm text-text-secondary">
-                      <MapPin className="size-4" aria-hidden="true" />
-                      {entry.location}
-                    </p>
-                  </div>
-                  <p className="flex items-center gap-2 text-sm text-accent">
-                    <Building className="size-4" aria-hidden="true" />
+            <li
+              key={entry.id}
+              className="grid gap-5 border-t border-border pt-6 lg:grid-cols-[13rem_1fr] lg:gap-10"
+            >
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                  {entry.roles[entry.roles.length - 1]?.start} – {entry.roles[0]?.end}
+                </p>
+                <p className="mt-2 text-sm text-text-muted">{entry.location}</p>
+              </div>
+
+              <article>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <h3 className="text-2xl font-semibold tracking-tight">{entry.company}</h3>
+                  <p className="text-sm text-text-secondary">
                     {entry.roles.length} {entry.roles.length === 1 ? "role" : "roles"}
                   </p>
                 </div>
-                <ul className="mt-4 space-y-2">
+
+                <ul className="mt-5 space-y-3">
                   {entry.roles.map((role) => (
-                    <li key={`${role.title}-${role.start}`} className="text-sm">
+                    <li
+                      key={`${role.title}-${role.start}`}
+                      className="flex flex-col gap-1 border-l border-accent/50 pl-4 sm:flex-row sm:items-baseline sm:justify-between"
+                    >
                       <span className="font-medium text-text">{role.title}</span>
-                      <span className="mt-1 flex items-center gap-2 text-text-secondary">
-                        <CalendarDays className="size-4" aria-hidden="true" />
+                      <span className="text-sm text-text-secondary">
                         {role.start} – {role.end}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-text-secondary">
+
+                <ul className="mt-5 space-y-2 text-sm leading-7 text-text-secondary">
                   {entry.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
+                    <li key={highlight} className="pl-4">
+                      {highlight}
+                    </li>
                   ))}
                 </ul>
-                <div className="mt-4 flex flex-wrap gap-2">
+
+                <div className="mt-5 flex flex-wrap gap-2">
                   {entry.technologies.map((tech) => (
                     <span
                       key={tech}
