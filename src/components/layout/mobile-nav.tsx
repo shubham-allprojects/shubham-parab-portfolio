@@ -43,7 +43,10 @@ export function MobileNav() {
   return (
     <>
       <header className="sticky top-0 z-50 flex h-[var(--header-height)] items-center justify-between border-b border-border bg-bg/92 px-4 backdrop-blur-md lg:hidden">
-        <SectionLink href="/#home" className="inline-flex min-h-11 items-center font-semibold text-text">
+        <SectionLink href="/#home" className="inline-flex min-h-11 items-center gap-2 font-semibold text-text">
+          <span className="inline-flex size-8 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-xs text-accent">
+            SP
+          </span>
           {siteConfig.name}
         </SectionLink>
         <button
@@ -97,6 +100,7 @@ export function MobileNav() {
                 href={siteConfig.resumePath}
                 download={siteConfig.resumeFileName}
                 className="w-full"
+                magnetic
               >
                 <Download className="size-4" aria-hidden="true" />
                 Download resume

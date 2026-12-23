@@ -74,10 +74,19 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    if (window.location.hash === "#main-content") {
+      setActiveId(readActiveSection());
+      return;
+    }
+
     const lockedId = programmaticIdRef.current ?? restoreTargetRef.current;
     if (lockedId && !initialRestoreDoneRef.current) {
       setActiveId(lockedId);
-      if (getSectionElement(lockedId) && isSectionAligned(lockedId)) {
+      if (
+        hasHomepageSections() &&
+        getSectionElement(lockedId) &&
+        isSectionAligned(lockedId)
+      ) {
         completeNavigation(lockedId);
       }
       return;
@@ -86,7 +95,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     if (programmaticIdRef.current) {
       const locked = programmaticIdRef.current;
       setActiveId(locked);
-      if (isSectionAligned(locked)) {
+      if (hasHomepageSections() && isSectionAligned(locked)) {
         completeNavigation(locked);
       }
       return;
@@ -120,7 +129,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
       const startScroll = () => {
         scrollToSection(id, behavior);
-        if (isSectionAligned(id)) {
+        if (hasHomepageSections() && isSectionAligned(id)) {
           completeNavigation(id);
           return;
         }
@@ -134,10 +143,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
           if (programmaticIdRef.current !== id) {
             return;
           }
-          if (!isSectionAligned(id)) {
+          const timedOut = Date.now() - started >= ALIGN_TIMEOUT_MS;
+          if (timedOut && !isSectionAligned(id)) {
             scrollToSection(id, "auto");
           }
-          if (isSectionAligned(id) || Date.now() - started >= ALIGN_TIMEOUT_MS) {
+          if (hasHomepageSections() && (isSectionAligned(id) || timedOut)) {
             completeNavigation(id);
             return;
           }
@@ -171,6 +181,13 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     }
 
     const restoreFromHash = (behavior: ScrollBehavior) => {
+      if (window.location.hash === "#main-content") {
+        restoreTargetRef.current = null;
+        initialRestoreDoneRef.current = true;
+        document.getElementById("main-content")?.focus();
+        return;
+      }
+
       const hashed = readHashSection(window.location.hash);
       if (!hashed) {
         restoreTargetRef.current = null;
@@ -188,12 +205,23 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
     const onScroll = () => syncFromScroll();
     const onScrollEnd = () => {
-      const lockedId = programmaticIdRef.current ?? restoreTargetRef.current;
+      const programmaticId = programmaticIdRef.current;
+      if (programmaticId) {
+        if (!isSectionAligned(programmaticId)) {
+          scrollToSection(programmaticId, "auto");
+        }
+        if (hasHomepageSections() && isSectionAligned(programmaticId)) {
+          completeNavigation(programmaticId);
+        }
+        return;
+      }
+
+      const lockedId = restoreTargetRef.current;
       if (lockedId && !initialRestoreDoneRef.current) {
         if (!isSectionAligned(lockedId)) {
           scrollToSection(lockedId, "auto");
         }
-        if (isSectionAligned(lockedId)) {
+        if (hasHomepageSections() && isSectionAligned(lockedId)) {
           completeNavigation(lockedId);
         }
         return;
@@ -234,7 +262,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
           navigateToSection(target, { history: "none", behavior: "auto" });
           return;
         }
-        if (getSectionElement(target) && isSectionAligned(target)) {
+        if (
+          hasHomepageSections() &&
+          getSectionElement(target) &&
+          isSectionAligned(target)
+        ) {
           completeNavigation(target);
           return;
         }

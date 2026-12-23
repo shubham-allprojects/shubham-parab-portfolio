@@ -13,9 +13,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-accent text-[#0b0b0d] hover:bg-accent-secondary active:translate-y-px",
+          "bg-accent text-[#0b0b0d] shadow-[0_10px_24px_rgba(249,115,22,0.18)] hover:bg-accent-secondary hover:shadow-[0_12px_28px_rgba(249,115,22,0.26)] active:translate-y-px",
         secondary:
-          "border border-border bg-surface text-text hover:border-accent/50 hover:text-accent",
+          "border border-border bg-surface text-text hover:border-accent/50 hover:text-accent hover:shadow-[var(--shadow-soft)]",
         ghost: "text-text-secondary hover:bg-surface hover:text-text",
       },
     },
@@ -27,6 +27,7 @@ const buttonVariants = cva(
 
 type CommonProps = VariantProps<typeof buttonVariants> & {
   className?: string;
+  magnetic?: boolean;
   children: ReactNode;
 };
 
@@ -39,16 +40,22 @@ type ButtonLinkProps = CommonProps & {
   href: string;
   external?: boolean;
   download?: string;
+  magnetic?: boolean;
 };
 
 export function Button({
   className,
   variant,
+  magnetic = false,
   children,
   ...props
 }: ButtonProps) {
   return (
-    <button className={cn(buttonVariants({ variant }), className)} {...props}>
+    <button
+      className={cn(buttonVariants({ variant }), className)}
+      data-magnetic={magnetic ? "true" : undefined}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -60,9 +67,11 @@ export function ButtonLink({
   href,
   external,
   download,
+  magnetic = false,
   children,
 }: ButtonLinkProps) {
   const classes = cn(buttonVariants({ variant }), className);
+  const magneticAttr = magnetic ? "true" : undefined;
 
   if (external || download) {
     return (
@@ -70,6 +79,7 @@ export function ButtonLink({
         className={classes}
         href={href}
         download={download}
+        data-magnetic={magneticAttr}
         {...(external
           ? { target: "_blank", rel: "noopener noreferrer" }
           : undefined)}
@@ -81,14 +91,14 @@ export function ButtonLink({
 
   if (parseSectionHref(href)) {
     return (
-      <SectionLink className={classes} href={href}>
+      <SectionLink className={classes} href={href} data-magnetic={magneticAttr}>
         {children}
       </SectionLink>
     );
   }
 
   return (
-    <Link className={classes} href={href}>
+    <Link className={classes} href={href} data-magnetic={magneticAttr}>
       {children}
     </Link>
   );

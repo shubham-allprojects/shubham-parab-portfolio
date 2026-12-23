@@ -92,7 +92,7 @@ export function ContactForm() {
 
   return (
     <form
-      className="rounded-[var(--radius-lg)] border border-border bg-surface p-5 shadow-[var(--shadow-soft)] sm:p-7"
+      className="glass-card p-5 sm:p-7"
       onSubmit={handleFormSubmit}
       noValidate
       aria-busy={isSubmitting}

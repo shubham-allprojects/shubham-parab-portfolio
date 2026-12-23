@@ -1,33 +1,16 @@
 import { Download, Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
+import { CopyValue } from "@/components/shared/copy-value";
+import { RevealOnScroll } from "@/components/shared/scroll-reveal-root";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { ContactForm } from "./contact-form";
 
-const channels = [
-  {
-    href: `mailto:${siteConfig.email}`,
-    label: siteConfig.email,
-    icon: Mail,
-    external: false,
-  },
-  {
-    href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
-    label: siteConfig.phone,
-    icon: Phone,
-    external: false,
-  },
-] as const;
-
 export function ContactSection() {
   return (
-    <section id="contact" className="section-shell relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden bg-[url('/assets/images/visuals/ember-particles.webp')] bg-cover bg-center opacity-15 dark:block"
-      />
-      <div className="page-container relative z-10 grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:gap-12">
+    <section id="contact" className="section-shell contact-stage relative overflow-hidden" data-defer-atmosphere="">
+      <div className="page-container relative grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:gap-12">
         <div>
           <SectionHeading
             index="07"
@@ -35,20 +18,20 @@ export function ContactSection() {
             title="Let's build something impactful together"
             description="Open to Full Stack Developer and Java + React opportunities."
           />
-          <div className="mt-6 space-y-0">
-            {channels.map((channel) => {
-              const Icon = channel.icon;
-              return (
-                <a
-                  key={channel.href}
-                  href={channel.href}
-                  className="flex min-h-12 items-center gap-3 border-t border-border text-sm hover:text-accent"
-                >
-                  <Icon className="size-4 text-accent" aria-hidden="true" />
-                  {channel.label}
-                </a>
-              );
-            })}
+          <div className="mt-6 space-y-0" data-reveal="">
+            <RevealOnScroll />
+            <CopyValue
+              href={`mailto:${siteConfig.email}`}
+              value={siteConfig.email}
+              label="Email"
+              icon={<Mail className="size-4 text-accent" aria-hidden="true" />}
+            />
+            <CopyValue
+              href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+              value={siteConfig.phone}
+              label="Phone number"
+              icon={<Phone className="size-4 text-accent" aria-hidden="true" />}
+            />
             <a
               href={siteConfig.linkedin}
               target="_blank"
@@ -72,6 +55,7 @@ export function ContactSection() {
             href={siteConfig.resumePath}
             download={siteConfig.resumeFileName}
             className="mt-6"
+            magnetic
           >
             <Download className="size-4" aria-hidden="true" />
             Download resume

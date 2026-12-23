@@ -122,3 +122,40 @@ export const architectureGroups = [
   { id: "data", label: "Data" },
   { id: "infra", label: "Infrastructure" },
 ] as const;
+
+export const architectureStatusLabel: Record<ArchitectureNode["status"], string> = {
+  implemented: "Implemented",
+  prepared: "Prepared locally",
+  planned: "Planned",
+};
+
+export const architectureStatusHelp: Record<ArchitectureNode["status"], string> = {
+  implemented: "Present in the documented NEXFLOW application.",
+  prepared: "Available in the local environment, without a completed service client yet.",
+  planned: "Documented as a future piece. It is not implemented yet.",
+};
+
+export const architectureRequestPath = [
+  { id: "web", label: "Next.js web app" },
+  { id: "gateway", label: "API Gateway" },
+  { id: "service", label: "Owning service" },
+  { id: "postgres", label: "PostgreSQL" },
+] as const;
+
+export const architectureRuntime = [
+  {
+    id: "local",
+    label: "Local runtime",
+    detail: "Docker Compose runs PostgreSQL, Redis, and Kafka.",
+  },
+  {
+    id: "clients",
+    label: "Service clients",
+    detail: "Redis and Kafka clients are not used by the services yet.",
+  },
+  {
+    id: "production",
+    label: "Production target",
+    detail: "AWS is documented and not provisioned yet.",
+  },
+] as const;

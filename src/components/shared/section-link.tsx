@@ -7,6 +7,7 @@ import { useNavigation } from "@/components/providers/navigation-provider";
 
 type SectionLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
   href: string;
+  "data-magnetic"?: string;
 };
 
 export function SectionLink({

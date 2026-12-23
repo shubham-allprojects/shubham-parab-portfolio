@@ -1,16 +1,19 @@
+import Image from "next/image";
+import { RevealOnScroll } from "@/components/shared/scroll-reveal-root";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { education, professionalSummary } from "@/data/resume";
-
-const focus = [
-  ["01", "Frontend", "Typed React and Next.js interfaces with accessible interaction."],
-  ["02", "Backend", "REST APIs, Java, Spring Boot, Node.js, and PostgreSQL."],
-  ["03", "Enterprise", "RBAC, workflows, and service-oriented application delivery."],
-] as const;
+import { Disclosure } from "@/components/ui/disclosure";
+import { siteConfig } from "@/config/site";
+import {
+  aboutApproach,
+  aboutFocus,
+  education,
+  professionalSummary,
+} from "@/data/resume";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-shell section-band">
-      <div className="page-container grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
+    <section id="about" className="section-shell section-band about-stage" data-defer-atmosphere="">
+      <div className="page-container relative z-10 grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-12">
         <div>
           <SectionHeading
             index="02"
@@ -18,11 +21,53 @@ export function AboutSection() {
             title="Engineering with product context"
             description="I build full stack systems that stay maintainable after the first release."
           />
-          <ol className="mt-6 space-y-0">
-            {focus.map(([index, title, detail]) => (
+
+          <figure
+            className="portrait-frame glass-card glass-card-clip mt-6 max-w-sm"
+            data-reveal=""
+            data-spotlight="true"
+          >
+            <RevealOnScroll />
+            <div className="relative aspect-[4/5] bg-bg-secondary">
+              <Image
+                src={siteConfig.profileImage}
+                alt="Portrait of Shubham Parab"
+                fill
+                className="object-cover object-[center_12%]"
+                sizes="(max-width: 640px) 84vw, 360px"
+              />
+              <div aria-hidden="true" className="portrait-vignette" />
+            </div>
+            <figcaption className="flex items-end justify-between gap-3 border-t border-border px-4 py-3">
+              <div>
+                <p className="text-sm font-semibold tracking-tight text-text">
+                  {siteConfig.name}
+                </p>
+                <p className="mt-0.5 text-xs text-text-muted">Full Stack Engineer</p>
+              </div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                India
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="space-y-5 text-base leading-8 text-text-secondary">
+          <p className="text-lg leading-8 text-text">{professionalSummary}</p>
+
+          <Disclosure summary="Working approach">
+            <div className="space-y-4 text-sm leading-7 text-text-secondary">
+              {aboutApproach.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </Disclosure>
+
+          <ol className="space-y-0">
+            {aboutFocus.map(([index, title, detail]) => (
               <li
                 key={title}
-                className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-border py-4"
+                className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-border py-3"
               >
                 <span className="font-mono text-xs tracking-[0.16em] text-accent">
                   {index}
@@ -34,21 +79,8 @@ export function AboutSection() {
               </li>
             ))}
           </ol>
-        </div>
 
-        <div className="space-y-5 text-base leading-8 text-text-secondary">
-          <p className="text-lg leading-8 text-text">{professionalSummary}</p>
-          <p>
-            My work sits between interface quality and backend reliability: typed
-            React and Next.js frontends, REST APIs, role-based access, and
-            service-oriented enterprise applications.
-          </p>
-          <p>
-            I care about clear ownership, honest system boundaries, and software
-            that recruiters and engineering teams can inspect without marketing
-            language.
-          </p>
-          <div className="border-t border-border pt-5">
+          <div className="border-t border-border pt-4">
             <p className="section-kicker">Education</p>
             <p className="mt-2 text-base font-medium text-text">{education.degree}</p>
             <p className="mt-1 text-sm text-text-secondary">

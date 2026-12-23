@@ -13,9 +13,12 @@ export function Sidebar() {
   const activeId = useActiveSection();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[var(--sidebar-width)] border-r border-border bg-bg-secondary/92 px-4 pb-6 pt-11 backdrop-blur-md lg:flex lg:flex-col">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[var(--sidebar-width)] border-r border-border bg-bg-secondary/94 px-4 pb-6 pt-11 backdrop-blur-md lg:flex lg:flex-col">
       <SectionLink href="/#home" className="block rounded-lg px-2 py-1">
-        <p className="section-kicker">Portfolio</p>
+        <span className="inline-flex size-10 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 font-semibold tracking-tight text-accent">
+          SP
+        </span>
+        <p className="section-kicker mt-4">Portfolio</p>
         <p className="mt-2 text-base font-semibold tracking-tight text-text">
           {siteConfig.name}
         </p>
@@ -32,6 +35,7 @@ export function Sidebar() {
           href={siteConfig.resumePath}
           download={siteConfig.resumeFileName}
           className="w-full"
+          magnetic
         >
           <Download className="size-4" aria-hidden="true" />
           Download resume

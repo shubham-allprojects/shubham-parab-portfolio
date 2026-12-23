@@ -2,12 +2,13 @@ import { ArrowUp } from "lucide-react";
 import { navigationItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
+import { LocalTime } from "@/components/shared/local-time";
 import { SectionLink } from "@/components/shared/section-link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-bg-secondary">
-      <div className="page-container flex flex-col gap-6 py-8">
+    <footer className="footer-stage border-t border-border" data-defer-atmosphere="">
+      <div className="page-container relative flex flex-col gap-6 py-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="section-kicker">Full Stack Engineer</p>
@@ -20,6 +21,7 @@ export function Footer() {
           <SectionLink
             href="/#contact"
             className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-[#0b0b0d]"
+            data-magnetic="true"
           >
             Get in touch
           </SectionLink>
@@ -38,7 +40,10 @@ export function Footer() {
         </nav>
 
         <div className="flex flex-col gap-3 border-t border-border pt-5 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{`© ${siteConfig.copyrightYear} ${siteConfig.name}. All rights reserved.`}</p>
+          <div>
+            <p>{`© ${siteConfig.copyrightYear} ${siteConfig.name}. All rights reserved.`}</p>
+            <LocalTime />
+          </div>
           <div className="flex items-center gap-2">
             <a
               href={siteConfig.linkedin}

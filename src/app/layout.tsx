@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { SignatureCursor } from "@/components/shared/signature-cursor";
 import { siteConfig, getSiteUrl } from "@/config/site";
 import { getPersonJsonLd, getWebsiteJsonLd } from "@/lib/seo/json-ld";
 import "./globals.css";
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0B0D" },
+    { media: "(prefers-color-scheme: dark)", color: "#070709" },
     { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
   ],
   width: "device-width",
@@ -63,12 +64,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">
         <ThemeProvider>
           <SiteShell>{children}</SiteShell>
+          <SignatureCursor />
         </ThemeProvider>
         <script
           type="application/ld+json"

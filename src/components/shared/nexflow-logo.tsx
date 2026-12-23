@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
+import { useResolvedTheme } from "@/hooks/use-resolved-theme";
 import { cn } from "@/lib/utils";
 
 type NexflowLogoProps = {
@@ -8,23 +11,24 @@ type NexflowLogoProps = {
 };
 
 export function NexflowLogo({ className, preload = false }: NexflowLogoProps) {
+  const theme = useResolvedTheme();
+  const src =
+    theme === "light" ? siteConfig.nexflowLogoLight : siteConfig.nexflowLogoDark;
+  const size =
+    theme === "light"
+      ? { width: 1024, height: 341, className: "h-9 w-auto object-contain" }
+      : { width: 788, height: 138, className: "h-8 w-auto object-contain" };
+
   return (
     <span className={cn("inline-flex items-center", className)}>
       <Image
-        src={siteConfig.nexflowLogoLight}
+        src={src}
         alt="NEXFLOW"
-        width={1024}
-        height={341}
+        width={size.width}
+        height={size.height}
         preload={preload}
-        className="h-9 w-auto object-contain dark:hidden"
-      />
-      <Image
-        src={siteConfig.nexflowLogoDark}
-        alt="NEXFLOW"
-        width={788}
-        height={138}
-        preload={preload}
-        className="hidden h-8 w-auto object-contain dark:block"
+        fetchPriority={preload ? "high" : undefined}
+        className={size.className}
       />
     </span>
   );

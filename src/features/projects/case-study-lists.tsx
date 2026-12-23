@@ -4,6 +4,10 @@ type CaseListProps = {
 };
 
 export function CaseList({ title, items }: CaseListProps) {
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
     <section className="border-t border-border pt-6">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
@@ -25,8 +29,12 @@ type StatusPanelProps = {
 };
 
 export function StatusPanel({ title, items, tone }: StatusPanelProps) {
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
-    <section className="rounded-[var(--radius-lg)] border border-border bg-surface p-5 sm:p-6">
+    <section className="glass-card glass-card-interactive p-5 sm:p-6">
       <p className="section-kicker">
         {tone === "implemented" ? "Implemented" : "Planned / documented"}
       </p>

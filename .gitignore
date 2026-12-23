@@ -40,6 +40,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local QA captures
+/review
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

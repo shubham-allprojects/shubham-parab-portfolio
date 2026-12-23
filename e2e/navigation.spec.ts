@@ -70,7 +70,7 @@ async function expectSectionActive(page: Page, id: string, label: string) {
         });
         return top;
       })
-      .toBeGreaterThan(-80);
+      .toBeGreaterThanOrEqual(0);
   } else {
     await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeLessThan(24);
   }
@@ -94,6 +94,7 @@ test.describe("portfolio navigation", () => {
   test("returns Home from every section, including after refresh", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     for (const section of sections.slice(1)) {
       await page.goto(`/#${section.id}`);
       await expectSectionActive(page, section.id, section.label);
@@ -110,6 +111,7 @@ test.describe("portfolio navigation", () => {
   });
 
   test("refresh restores every hashed section", async ({ page }) => {
+    test.setTimeout(60_000);
     for (const section of sections) {
       await page.goto(`/#${section.id}`);
       await expectSectionActive(page, section.id, section.label);

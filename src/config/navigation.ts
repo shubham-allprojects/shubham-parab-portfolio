@@ -16,10 +16,6 @@ export function isNavigationId(value: string): value is NavigationId {
   return navigationIds.includes(value as NavigationId);
 }
 
-export function getNavigationItem(id: NavigationId) {
-  return navigationItems.find((item) => item.id === id) ?? navigationItems[0];
-}
-
 export function parseSectionHref(href: string): NavigationId | null {
   const hashIndex = href.indexOf("#");
   if (hashIndex === -1) {

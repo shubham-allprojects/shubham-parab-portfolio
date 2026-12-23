@@ -1,15 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { architectureNodes } from "@/data/architecture";
-import { ArchitectureMap, statusLabel } from "@/features/architecture/architecture-map";
+import { ThemeImage } from "@/components/shared/theme-image";
+import { siteConfig } from "@/config/site";
+import { ArchitectureDetails } from "@/features/architecture/architecture-details";
+import { ArchitectureMap } from "@/features/architecture/architecture-map";
+import { useArchitectureSelection } from "@/features/architecture/use-architecture-selection";
 
 export function CaseStudyArchitecture() {
-  const [selectedId, setSelectedId] = useState(architectureNodes[0]?.id ?? "");
-  const selected = useMemo(
-    () => architectureNodes.find((node) => node.id === selectedId) ?? architectureNodes[0],
-    [selectedId],
-  );
+  const { selectedId, selected, detailsRef, highlightCount, selectNode } =
+    useArchitectureSelection();
 
   return (
     <section className="mt-8">
@@ -19,16 +18,34 @@ export function CaseStudyArchitecture() {
         planned pieces stay labeled so they are not read as completed production
         infrastructure.
       </p>
-      <div className="architecture-stage mt-6 p-4 sm:p-5">
-        <ArchitectureMap selectedId={selectedId} onSelect={setSelectedId} />
+      <figure className="architecture-visual mt-6">
+        <div className="illustration-mask">
+          <ThemeImage
+            asset={siteConfig.visuals.nexflowArchitecture}
+            alt="Top-down illustration of the NEXFLOW tenant boundary, gateway, services, and data spine"
+            width={1280}
+            height={720}
+            className="illustration-blend h-auto w-full object-contain"
+            sizes="(max-width: 1024px) 100vw, 960px"
+          />
+        </div>
+        <figcaption className="px-1 pt-3 text-sm text-text-secondary">
+          Visual overview of the documented service split. Interactive status labels remain the source of implementation truth.
+        </figcaption>
+      </figure>
+      <div
+        className="architecture-stage glass-card glass-card-clip mt-6 p-4 sm:p-5"
+        data-spotlight="true"
+      >
+        <ArchitectureMap selectedId={selectedId} onSelect={selectNode} />
       </div>
-      <aside className="mt-5 border-t border-border pt-5">
-        <p className="section-kicker">{statusLabel[selected.status]}</p>
-        <h3 className="mt-2 text-xl font-semibold">{selected.label}</h3>
-        <p className="mt-2 max-w-3xl text-sm leading-7 text-text-secondary">
-          {selected.responsibility}
-        </p>
-      </aside>
+      <ArchitectureDetails
+        selected={selected}
+        detailsRef={detailsRef}
+        highlightCount={highlightCount}
+        titleClassName="text-xl"
+        className="mt-6"
+      />
     </section>
   );
 }

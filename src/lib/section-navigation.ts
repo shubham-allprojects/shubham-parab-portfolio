@@ -11,7 +11,11 @@ export function getScrollOffset() {
   const header = document.querySelector("header");
   if (header instanceof HTMLElement) {
     const style = window.getComputedStyle(header);
-    if (style.position === "sticky" || style.position === "fixed") {
+    const visible =
+      style.display !== "none" &&
+      style.visibility !== "hidden" &&
+      header.getBoundingClientRect().height > 0;
+    if (visible && (style.position === "sticky" || style.position === "fixed")) {
       return Math.round(header.getBoundingClientRect().height + 12);
     }
   }
@@ -28,7 +32,7 @@ export function getSectionElement(id: NavigationId) {
 }
 
 export function hasHomepageSections() {
-  return Boolean(getSectionElement("home") && getSectionElement("contact"));
+  return navigationItems.every((item) => Boolean(getSectionElement(item.id)));
 }
 
 export function readActiveSection(): NavigationId {
@@ -90,8 +94,10 @@ export function scrollToSection(
   id: NavigationId,
   behavior: ScrollBehavior = "smooth",
 ) {
+  const resolvedBehavior = behavior === "auto" ? "instant" : behavior;
+
   if (id === "home") {
-    window.scrollTo({ top: 0, behavior });
+    window.scrollTo({ top: 0, behavior: resolvedBehavior });
     return true;
   }
 
@@ -100,7 +106,7 @@ export function scrollToSection(
     return false;
   }
 
-  element.scrollIntoView({ behavior, block: "start" });
+  element.scrollIntoView({ behavior: resolvedBehavior, block: "start" });
   return true;
 }
 

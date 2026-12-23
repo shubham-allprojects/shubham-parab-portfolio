@@ -29,14 +29,14 @@ test("hero portrait stays separate from the architecture illustration", async ({
   await expect(portrait).toBeVisible();
   await expect(
     page.locator("#home").getByRole("img", {
-      name: /Isometric illustration of a full-stack architecture/i,
+      name: /Isometric illustration of a layered enterprise system/i,
     }),
   ).toHaveCount(0);
 
   await page.locator("#architecture").scrollIntoViewIfNeeded();
   await expect(
     page.locator("#architecture").getByRole("img", {
-      name: /Isometric illustration of a full-stack architecture/i,
+      name: /Isometric illustration of a layered enterprise system/i,
     }),
   ).toBeVisible();
 });
@@ -64,6 +64,8 @@ test("nexflow case study shows demonstration screenshots", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Product screens" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /NEXFLOW light-theme dashboard/i })).toBeVisible();
+  await page.getByRole("button", { name: "Projects", exact: true }).click();
   await expect(page.getByRole("img", { name: /NEXFLOW projects list/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /View demonstration/i })).toHaveAttribute(
     "href",
@@ -131,23 +133,46 @@ test("contact form sends once, then resets after success", async ({ page }) => {
   });
 
   await page.goto("/#contact");
-  await page.getByLabel("Name").fill("Alex Recruiter");
-  await page.getByLabel("Email").fill("alex@example.com");
-  await page.getByLabel("Subject").fill("Full Stack role");
+  await page.getByRole("textbox", { name: "Name" }).fill("Alex Recruiter");
+  await page.getByRole("textbox", { name: "Email" }).fill("alex@example.com");
+  await page.getByRole("textbox", { name: "Subject" }).fill("Full Stack role");
   await page
-    .getByLabel("Message")
+    .getByRole("textbox", { name: "Message" })
     .fill("We would like to discuss a Full Stack Developer opportunity.");
 
   const sendButton = page.getByRole("button", { name: /Send message/i });
   await sendButton.dblclick();
   await expect(page.getByRole("button", { name: /Sending/i })).toBeDisabled();
   await expect(page.getByText("Message sent. I will reply by email.")).toBeVisible();
-  await expect(page.getByLabel("Name")).toHaveValue("");
-  await expect(page.getByLabel("Email")).toHaveValue("");
-  await expect(page.getByLabel("Subject")).toHaveValue("");
-  await expect(page.getByLabel("Message")).toHaveValue("");
+  await expect(page.getByRole("textbox", { name: "Name" })).toHaveValue("");
+  await expect(page.getByRole("textbox", { name: "Email" })).toHaveValue("");
+  await expect(page.getByRole("textbox", { name: "Subject" })).toHaveValue("");
+  await expect(page.getByRole("textbox", { name: "Message" })).toHaveValue("");
   await expect(page.getByText("Enter your name.")).toHaveCount(0);
   expect(requestCount).toBe(1);
+});
+
+test("signature cursor appears for fine pointers and stays off on touch layouts", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  if (testInfo.project.name === "mobile") {
+    await expect(page.locator(".signature-cursor")).toHaveCount(0);
+    await expect(page.locator("html")).not.toHaveClass(/has-signature-cursor/);
+    return;
+  }
+
+  await expect(page.locator(".signature-cursor")).toHaveCount(1);
+  await expect
+    .poll(async () => {
+      await page.mouse.move(240, 180);
+      await page.mouse.move(280, 210);
+      return page.locator("html").evaluate((node) => node.classList.contains("has-signature-cursor"));
+    })
+    .toBe(true);
+  await expect(page.locator(".signature-cursor")).toHaveAttribute("data-visible", "true");
+  await page.getByRole("link", { name: "View projects" }).hover();
+  await expect(page.locator(".signature-cursor")).toHaveAttribute("data-mode", "button");
 });
 
 test("theme switcher can select light theme", async ({ page }) => {

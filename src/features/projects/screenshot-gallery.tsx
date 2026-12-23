@@ -1,121 +1,95 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useState } from "react";
+import { Carousel } from "@/components/ui/carousel";
+import { Dialog } from "@/components/ui/dialog";
 import type { ProjectScreenshot } from "@/data/projects";
 
 type ScreenshotGalleryProps = {
   screenshots: readonly ProjectScreenshot[];
+  label?: string;
 };
 
-export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
+export function ScreenshotGallery({
+  screenshots,
+  label = "Product screens",
+}: ScreenshotGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const titleId = useId();
+  const [slideIndex, setSlideIndex] = useState(0);
   const active = activeIndex === null ? null : screenshots[activeIndex];
+  const closeDialog = useCallback(() => setActiveIndex(null), []);
 
-  useEffect(() => {
-    if (activeIndex === null) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setActiveIndex(null);
-      }
-      if (event.key === "ArrowRight") {
-        setActiveIndex((current) =>
-          current === null ? current : (current + 1) % screenshots.length,
-        );
-      }
-      if (event.key === "ArrowLeft") {
-        setActiveIndex((current) =>
-          current === null
-            ? current
-            : (current - 1 + screenshots.length) % screenshots.length,
-        );
-      }
-    }
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [activeIndex, screenshots.length]);
+  if (screenshots.length === 0) {
+    return (
+      <p className="mt-4 text-sm text-text-muted">
+        No demonstration screenshots are published for this project yet.
+      </p>
+    );
+  }
 
   return (
     <>
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-        {screenshots.map((screenshot, index) => (
-          <figure
-            key={screenshot.src}
-            className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface"
-          >
-            <button
-              type="button"
-              className="block w-full text-left"
-              onClick={() => setActiveIndex(index)}
-            >
-              <Image
-                src={screenshot.src}
-                alt={screenshot.alt}
-                width={screenshot.width}
-                height={screenshot.height}
-                className="aspect-[1600/820] h-auto w-full object-cover object-top"
-                sizes="(max-width: 768px) 100vw, 520px"
-              />
-              <span className="sr-only">Enlarge {screenshot.caption}</span>
-            </button>
-            <figcaption className="border-t border-border px-4 py-3 text-sm text-text-secondary">
-              {screenshot.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <Carousel
+        label={label}
+        onIndexChange={setSlideIndex}
+        slides={screenshots.map((screenshot, index) => {
+          const isCurrent = index === slideIndex;
+          const isNeighbor =
+            index === (slideIndex + 1) % screenshots.length ||
+            (slideIndex > 0 && index === slideIndex - 1);
 
-      {active ? (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4">
-          <button
-            type="button"
-            className="absolute inset-0"
-            aria-label="Close enlarged screenshot"
-            onClick={() => setActiveIndex(null)}
+          return {
+            id: screenshot.src,
+            label: screenshot.caption,
+            content: (
+              <figure className="glass-card glass-card-clip">
+                <button
+                  type="button"
+                  className="block w-full text-left"
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <span className="screenshot-frame">
+                    <Image
+                      src={screenshot.src}
+                      alt={screenshot.alt}
+                      width={screenshot.width}
+                      height={screenshot.height}
+                      className="aspect-[1600/820] h-auto w-full object-cover object-top"
+                      sizes="(max-width: 768px) 100vw, 960px"
+                      loading={isCurrent || isNeighbor ? "eager" : "lazy"}
+                      fetchPriority={isCurrent ? "high" : "low"}
+                    />
+                  </span>
+                  <span className="sr-only">Enlarge {screenshot.caption}</span>
+                </button>
+                <figcaption className="border-t border-border px-4 py-3 text-sm text-text-secondary">
+                  {screenshot.caption}
+                </figcaption>
+              </figure>
+            ),
+          };
+        })}
+      />
+
+      <Dialog
+        open={active !== null}
+        title={active?.caption ?? "Screenshot"}
+        onClose={closeDialog}
+        wide
+      >
+        {active ? (
+          <Image
+            src={active.src}
+            alt={active.alt}
+            width={active.width}
+            height={active.height}
+            className="h-auto w-full"
+            sizes="100vw"
+            loading="eager"
           />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className="relative z-10 w-full max-w-5xl overflow-hidden rounded-[var(--radius-lg)] border border-white/10 bg-[#09090b]"
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
-              <p id={titleId} className="text-sm text-zinc-200">
-                {active.caption}
-              </p>
-              <button
-                ref={closeRef}
-                type="button"
-                className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm text-zinc-200"
-                onClick={() => setActiveIndex(null)}
-              >
-                Close
-              </button>
-            </div>
-            <Image
-              src={active.src}
-              alt={active.alt}
-              width={active.width}
-              height={active.height}
-              className="h-auto w-full"
-              sizes="100vw"
-            />
-          </div>
-        </div>
-      ) : null}
+        ) : null}
+      </Dialog>
     </>
   );
 }

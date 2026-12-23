@@ -6,7 +6,8 @@ import { BrowserFrame } from "@/components/shared/browser-frame";
 import { NexflowLogo } from "@/components/shared/nexflow-logo";
 import { ButtonLink } from "@/components/ui/button";
 import { CaseStudyArchitecture } from "@/features/projects/case-study-architecture";
-import { CaseList, StatusPanel } from "@/features/projects/case-study-lists";
+import { StatusPanel } from "@/features/projects/case-study-lists";
+import { CaseStudyNotes } from "@/features/projects/case-study-notes";
 import { ScreenshotGallery } from "@/features/projects/screenshot-gallery";
 import { nexflowCaseStudy, nexflowScreenshots, projects } from "@/data/projects";
 
@@ -23,8 +24,8 @@ export default function NexflowCaseStudyPage() {
   const project = projects.find((item) => item.slug === "nexflow");
 
   return (
-    <article className="section-shell case-study-shell">
-      <div className="page-container max-w-5xl">
+    <article className="section-shell case-study-shell case-study-stage" data-defer-atmosphere="">
+      <div className="page-container relative max-w-5xl">
         <ButtonLink href="/#projects" variant="ghost" className="px-0">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to projects
@@ -34,18 +35,18 @@ export default function NexflowCaseStudyPage() {
           <div>
             <p className="section-kicker">Project case study · Demo</p>
             <div className="mt-3">
-              <NexflowLogo />
+              <NexflowLogo preload />
             </div>
             <h1 className="display-title mt-4">NEXFLOW</h1>
             <p className="editorial-lead mt-4">{nexflowCaseStudy.overview}</p>
           </div>
-          <ButtonLink href={siteConfig.nexflowDemo} external>
+          <ButtonLink href={siteConfig.nexflowDemo} external magnetic>
             View demonstration
             <ExternalLink className="size-4" aria-hidden="true" />
           </ButtonLink>
         </div>
 
-        {project ? (
+        {project?.preview ? (
           <figure className="mt-8">
             <BrowserFrame label="NEXFLOW demonstration">
               <Image
@@ -54,6 +55,7 @@ export default function NexflowCaseStudyPage() {
                 width={project.preview.width}
                 height={project.preview.height}
                 preload
+                fetchPriority="high"
                 className="h-auto w-full"
                 sizes="(max-width: 1024px) 100vw, 960px"
               />
@@ -86,7 +88,10 @@ export default function NexflowCaseStudyPage() {
             workspace shown is demo data and is not presented as production metrics.
             Select a screen to enlarge it.
           </p>
-          <ScreenshotGallery screenshots={nexflowScreenshots} />
+          <ScreenshotGallery
+            screenshots={nexflowScreenshots}
+            label="NEXFLOW product screens"
+          />
         </section>
 
         <CaseStudyArchitecture />
@@ -104,21 +109,7 @@ export default function NexflowCaseStudyPage() {
           />
         </div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-2">
-          <CaseList title="Product objectives" items={nexflowCaseStudy.objectives} />
-          <CaseList title="Architecture notes" items={nexflowCaseStudy.architectureNotes} />
-          <CaseList
-            title="Technology decisions"
-            items={nexflowCaseStudy.engineeringDecisions}
-          />
-          <CaseList title="Security considerations" items={nexflowCaseStudy.security} />
-          <CaseList title="Engineering challenges" items={nexflowCaseStudy.challenges} />
-          <CaseList title="Development approach" items={nexflowCaseStudy.approach} />
-        </div>
-
-        <div className="mt-8">
-          <CaseList title="Results and learnings" items={nexflowCaseStudy.learnings} />
-        </div>
+        <CaseStudyNotes />
 
         {project ? (
           <div className="mt-8 border-t border-border pt-6">
@@ -132,9 +123,6 @@ export default function NexflowCaseStudyPage() {
                   {item}
                 </span>
               ))}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href="/#contact">Get in touch</ButtonLink>
             </div>
           </div>
         ) : null}
