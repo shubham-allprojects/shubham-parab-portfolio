@@ -2,7 +2,13 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Send } from "lucide-react";
-import { useState, type InputHTMLAttributes } from "react";
+import {
+  useRef,
+  useState,
+  type FormEvent,
+  type InputHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react";
 import { useForm } from "react-hook-form";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
@@ -10,21 +16,27 @@ import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 
 type FormStatus = "idle" | "submitting" | "success" | "error" | "unconfigured";
 
+const defaultValues: ContactInput = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  company: "",
+};
+
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const submitLockRef = useRef(false);
   const form = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-      company: "",
-    },
+    defaultValues,
+    mode: "onTouched",
+    reValidateMode: "onChange",
   });
+  const isSubmitting = status === "submitting";
 
-  async function onSubmit(values: ContactInput) {
+  async function sendMessage(values: ContactInput) {
     setStatus("submitting");
     setServerMessage("");
 
@@ -51,13 +63,29 @@ export function ContactForm() {
         return;
       }
 
+      form.reset(defaultValues);
       setStatus("success");
       setServerMessage("Message sent. I will reply by email.");
-      form.reset();
     } catch {
       setStatus("error");
       setServerMessage("Network error. Please try again or email directly.");
     }
+  }
+
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitLockRef.current) {
+      return;
+    }
+
+    submitLockRef.current = true;
+    void form
+      .handleSubmit(sendMessage, () => {
+        submitLockRef.current = false;
+      })(event)
+      .finally(() => {
+        submitLockRef.current = false;
+      });
   }
 
   const mailto = `mailto:${siteConfig.email}`;
@@ -65,8 +93,9 @@ export function ContactForm() {
   return (
     <form
       className="surface-card p-5 sm:p-6"
-      onSubmit={form.handleSubmit(onSubmit)}
+      onSubmit={handleFormSubmit}
       noValidate
+      aria-busy={isSubmitting}
     >
       <h3 className="text-xl font-semibold">Send a message</h3>
       <p className="mt-2 text-sm leading-6 text-text-secondary">
@@ -76,12 +105,16 @@ export function ContactForm() {
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field
           label="Name"
+          autoComplete="name"
+          disabled={isSubmitting}
           error={form.formState.errors.name?.message}
           {...form.register("name")}
         />
         <Field
           label="Email"
           type="email"
+          autoComplete="email"
+          disabled={isSubmitting}
           error={form.formState.errors.email?.message}
           {...form.register("email")}
         />
@@ -89,24 +122,19 @@ export function ContactForm() {
       <div className="mt-4">
         <Field
           label="Subject"
+          autoComplete="off"
+          disabled={isSubmitting}
           error={form.formState.errors.subject?.message}
           {...form.register("subject")}
         />
       </div>
       <div className="mt-4">
-        <label className="block text-sm font-medium" htmlFor="message">
-          Message
-        </label>
-        <textarea
-          id="message"
-          rows={5}
-          className="mt-2 min-h-28 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text"
-          aria-invalid={Boolean(form.formState.errors.message)}
+        <TextAreaField
+          label="Message"
+          disabled={isSubmitting}
+          error={form.formState.errors.message?.message}
           {...form.register("message")}
         />
-        {form.formState.errors.message ? (
-          <p className="mt-2 text-sm text-error">{form.formState.errors.message.message}</p>
-        ) : null}
       </div>
 
       <div className="hidden" aria-hidden="true">
@@ -114,13 +142,13 @@ export function ContactForm() {
         <input id="company" tabIndex={-1} autoComplete="off" {...form.register("company")} />
       </div>
 
-      <Button type="submit" className="mt-5" disabled={status === "submitting"}>
-        {status === "submitting" ? (
+      <Button type="submit" className="mt-5" disabled={isSubmitting}>
+        {isSubmitting ? (
           <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
         ) : (
           <Send className="size-4" aria-hidden="true" />
         )}
-        {status === "submitting" ? "Sending" : "Send message"}
+        {isSubmitting ? "Sending" : "Send message"}
       </Button>
 
       {serverMessage ? (
@@ -149,6 +177,8 @@ type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
 
 function Field({ label, error, id, ...props }: FieldProps) {
   const fieldId = id ?? props.name ?? label.toLowerCase();
+  const errorId = `${fieldId}-error`;
+
   return (
     <div>
       <label className="block text-sm font-medium" htmlFor={fieldId}>
@@ -156,11 +186,47 @@ function Field({ label, error, id, ...props }: FieldProps) {
       </label>
       <input
         id={fieldId}
-        className="mt-2 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text"
-        aria-invalid={Boolean(error)}
+        className="mt-2 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text disabled:opacity-60"
         {...props}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
       />
-      {error ? <p className="mt-2 text-sm text-error">{error}</p> : null}
+      {error ? (
+        <p id={errorId} className="mt-2 text-sm text-error">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+type TextAreaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label: string;
+  error?: string;
+};
+
+function TextAreaField({ label, error, id, ...props }: TextAreaFieldProps) {
+  const fieldId = id ?? props.name ?? label.toLowerCase();
+  const errorId = `${fieldId}-error`;
+
+  return (
+    <div>
+      <label className="block text-sm font-medium" htmlFor={fieldId}>
+        {label}
+      </label>
+      <textarea
+        id={fieldId}
+        rows={5}
+        className="mt-2 min-h-28 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text disabled:opacity-60"
+        {...props}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+      />
+      {error ? (
+        <p id={errorId} className="mt-2 text-sm text-error">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

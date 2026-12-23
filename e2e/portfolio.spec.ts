@@ -111,6 +111,43 @@ test("contact form validates empty submission", async ({ page }) => {
   await page.goto("/#contact");
   await page.getByRole("button", { name: /Send message/i }).click();
   await expect(page.getByText("Enter your name.")).toBeVisible();
+  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+  await expect(page.getByText("Enter a subject.")).toBeVisible();
+  await expect(
+    page.getByText("Write a message of at least 20 characters."),
+  ).toBeVisible();
+});
+
+test("contact form sends once, then resets after success", async ({ page }) => {
+  let requestCount = 0;
+  await page.route("**/api/contact", async (route) => {
+    requestCount += 1;
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "Message sent." }),
+    });
+  });
+
+  await page.goto("/#contact");
+  await page.getByLabel("Name").fill("Alex Recruiter");
+  await page.getByLabel("Email").fill("alex@example.com");
+  await page.getByLabel("Subject").fill("Full Stack role");
+  await page
+    .getByLabel("Message")
+    .fill("We would like to discuss a Full Stack Developer opportunity.");
+
+  const sendButton = page.getByRole("button", { name: /Send message/i });
+  await sendButton.dblclick();
+  await expect(page.getByRole("button", { name: /Sending/i })).toBeDisabled();
+  await expect(page.getByText("Message sent. I will reply by email.")).toBeVisible();
+  await expect(page.getByLabel("Name")).toHaveValue("");
+  await expect(page.getByLabel("Email")).toHaveValue("");
+  await expect(page.getByLabel("Subject")).toHaveValue("");
+  await expect(page.getByLabel("Message")).toHaveValue("");
+  await expect(page.getByText("Enter your name.")).toHaveCount(0);
+  expect(requestCount).toBe(1);
 });
 
 test("theme switcher can select light theme", async ({ page }) => {
