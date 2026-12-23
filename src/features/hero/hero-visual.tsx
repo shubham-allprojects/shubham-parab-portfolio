@@ -1,65 +1,48 @@
-"use client";
-
-import { useState } from "react";
-import { cn } from "@/lib/utils";
-
-const nodes = [
-  {
-    id: "react",
-    label: "React / Next.js",
-    detail: "Typed frontend delivery with React, Next.js, and TypeScript.",
-  },
-  {
-    id: "java",
-    label: "Java / Spring Boot",
-    detail: "Backend services and enterprise APIs with Java and Spring Boot.",
-  },
-  {
-    id: "api",
-    label: "REST APIs",
-    detail: "REST integrations across frontend and backend systems.",
-  },
-  {
-    id: "db",
-    label: "PostgreSQL",
-    detail: "Relational data modeling and persistence with PostgreSQL.",
-  },
-  {
-    id: "infra",
-    label: "Docker / AWS",
-    detail: "Containerized delivery and AWS infrastructure work from the resume.",
-  },
-] as const;
+import Image from "next/image";
+import { siteConfig } from "@/config/site";
 
 export function HeroVisual() {
-  const [active, setActive] = useState<(typeof nodes)[number]["id"]>("react");
-  const current = nodes.find((node) => node.id === active) ?? nodes[0];
-
   return (
-    <div className="rounded-[1.5rem] border border-border bg-surface p-5 shadow-[var(--shadow)]">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
-        Engineering focus
-      </p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        {nodes.map((node) => (
-          <button
-            key={node.id}
-            type="button"
-            className={cn(
-              "rounded-2xl border px-3 py-3 text-left text-sm transition-colors",
-              active === node.id
-                ? "border-accent bg-accent text-[#0b0b0d]"
-                : "border-border bg-bg-secondary text-text-secondary hover:border-accent/60 hover:text-text",
-            )}
-            onClick={() => setActive(node.id)}
-          >
-            {node.label}
-          </button>
-        ))}
+    <div className="relative mx-auto w-full max-w-[20.75rem] sm:max-w-[23rem] lg:ml-auto lg:mr-0 lg:max-w-[25.5rem]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-10 rounded-[2.8rem] bg-[radial-gradient(circle_at_50%_24%,rgba(249,115,22,0.28),transparent_62%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-5 hidden rounded-[2.2rem] opacity-40 [background-image:linear-gradient(rgba(249,115,22,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(249,115,22,0.12)_1px,transparent_1px)] [background-size:26px_26px] lg:block"
+      />
+
+      <div className="relative rounded-[1.55rem] bg-[linear-gradient(180deg,rgba(249,115,22,0.95),rgba(249,115,22,0.18)_34%,rgba(255,255,255,0.08))] p-px shadow-[var(--shadow)]">
+        <figure className="overflow-hidden rounded-[1.5rem] bg-surface">
+          <div className="relative aspect-[4/5] bg-bg-secondary">
+            <Image
+              src={siteConfig.profileImage}
+              alt="Portrait of Shubham Parab"
+              fill
+              preload
+              fetchPriority="high"
+              className="object-cover object-[center_12%]"
+              sizes="(max-width: 640px) 84vw, 408px"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_26%,transparent_46%,rgba(9,9,11,0.34)_100%)]"
+            />
+          </div>
+          <figcaption className="flex items-end justify-between gap-3 border-t border-border bg-surface px-4 py-3.5">
+            <div>
+              <p className="text-sm font-semibold tracking-tight text-text">
+                {siteConfig.name}
+              </p>
+              <p className="mt-0.5 text-xs text-text-muted">Full Stack Engineer</p>
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+              4.3+ years
+            </p>
+          </figcaption>
+        </figure>
       </div>
-      <p className="mt-4 text-sm leading-6 text-text-secondary" aria-live="polite">
-        {current.detail}
-      </p>
     </div>
   );
 }

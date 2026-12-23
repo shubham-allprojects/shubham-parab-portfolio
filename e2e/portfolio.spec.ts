@@ -21,6 +21,26 @@ test("homepage presents identity and working navigation", async ({ page }) => {
   await expect(page.locator("#projects")).toBeInViewport();
 });
 
+test("hero portrait stays separate from the architecture illustration", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const portrait = page.getByRole("img", { name: "Portrait of Shubham Parab" });
+  await expect(portrait).toBeVisible();
+  await expect(
+    page.locator("#home").getByRole("img", {
+      name: /Isometric illustration of a full-stack architecture/i,
+    }),
+  ).toHaveCount(0);
+
+  await page.locator("#architecture").scrollIntoViewIfNeeded();
+  await expect(
+    page.locator("#architecture").getByRole("img", {
+      name: /Isometric illustration of a full-stack architecture/i,
+    }),
+  ).toBeVisible();
+});
+
 test("resume download and project links are real", async ({ page }) => {
   await page.goto("/");
   const resume = page.getByRole("link", { name: /Download resume/i }).first();
@@ -34,6 +54,57 @@ test("resume download and project links are real", async ({ page }) => {
     "href",
     "https://www.uvxcel.com/",
   );
+});
+
+test("nexflow case study shows demonstration screenshots", async ({ page }) => {
+  await page.goto("/projects/nexflow");
+  await expect(
+    page.getByRole("img", {
+      name: /NEXFLOW dashboard from the product demonstration/i,
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Product screens" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /NEXFLOW projects list/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /View demonstration/i })).toHaveAttribute(
+    "href",
+    /drive\.google\.com/,
+  );
+});
+
+test("case study keeps projects active and sidebar navigation working", async ({
+  page,
+}) => {
+  await page.goto("/#projects");
+  await page.getByRole("link", { name: "Read case study" }).click();
+  await expect(page).toHaveURL(/\/projects\/nexflow$/);
+  await expect(page.getByRole("heading", { name: "NEXFLOW", exact: true })).toBeVisible();
+
+  const desktopNav = page.getByRole("navigation", { name: "Primary" });
+  if (await desktopNav.isVisible()) {
+    await expect(
+      desktopNav.getByRole("link", { name: "Projects", exact: true }),
+    ).toHaveAttribute("aria-current", "true");
+    await desktopNav.getByRole("link", { name: "About", exact: true }).click();
+  } else {
+    await page.getByRole("button", { name: /Open navigation/i }).click();
+    await expect(
+      page
+        .getByRole("navigation", { name: "Mobile" })
+        .getByRole("link", { name: "Projects", exact: true }),
+    ).toHaveAttribute("aria-current", "true");
+    await page
+      .getByRole("navigation", { name: "Mobile" })
+      .getByRole("link", { name: "About", exact: true })
+      .click();
+  }
+
+  await expect(page).toHaveURL(/#about$/);
+  await expect(page.locator("#about")).toBeVisible();
+
+  await page.goto("/projects/nexflow");
+  await page.getByRole("link", { name: /Back to projects/i }).click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator("#projects")).toBeVisible();
 });
 
 test("contact form validates empty submission", async ({ page }) => {

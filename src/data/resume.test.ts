@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { education, experience, professionalSummary } from "./resume";
-import { projects } from "./projects";
+import { nexflowScreenshots, projects } from "./projects";
 
 describe("resume-backed content", () => {
   it("keeps the resume summary and education", () => {
@@ -17,5 +17,13 @@ describe("resume-backed content", () => {
 
   it("does not invent showcase projects", () => {
     expect(projects.map((project) => project.slug)).toEqual(["nexflow", "uvxcel"]);
+  });
+
+  it("uses genuine NEXFLOW demonstration screenshots", () => {
+    expect(projects[0]?.preview.src).toContain("/assets/images/projects/nexflow/dashboard-dark.webp");
+    expect(nexflowScreenshots.length).toBeGreaterThanOrEqual(6);
+    expect(nexflowScreenshots.every((screenshot) => screenshot.src.endsWith(".webp"))).toBe(
+      true,
+    );
   });
 });

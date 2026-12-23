@@ -1,29 +1,36 @@
 import Image from "next/image";
-
-const modules = ["Identity", "Projects", "Tasks", "Calendar", "Teams", "Support"];
+import { projects } from "@/data/projects";
 
 export function NexflowPreview() {
+  const preview = projects.find((project) => project.slug === "nexflow")?.preview;
+
+  if (!preview) {
+    return null;
+  }
+
   return (
-    <div className="flex h-full min-h-72 flex-col justify-between bg-[#07070a] p-6 text-white">
-      <Image
-        src="/assets/images/projects/nexflow/nexflow-logo.webp"
-        alt="NEXFLOW product logo"
-        width={320}
-        height={120}
-        className="h-16 w-auto object-contain object-left"
-      />
-      <div>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-400">
-          Implemented workspace modules
-        </p>
-        <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-zinc-300">
-          {modules.map((module) => (
-            <li key={module} className="rounded-xl border border-white/10 px-3 py-2">
-              {module}
-            </li>
-          ))}
-        </ul>
+    <div className="flex h-full min-h-[18rem] flex-col bg-[#0c0c10] p-4 sm:p-5">
+      <div className="overflow-hidden rounded-lg border border-white/10 bg-black">
+        <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
+          <span className="size-2 rounded-full bg-zinc-500" />
+          <span className="size-2 rounded-full bg-zinc-500" />
+          <span className="size-2 rounded-full bg-zinc-500" />
+          <span className="ml-2 truncate font-mono text-[11px] text-zinc-400">
+            NEXFLOW demonstration
+          </span>
+        </div>
+        <Image
+          src={preview.src}
+          alt={preview.alt}
+          width={preview.width}
+          height={preview.height}
+          className="h-auto w-full object-cover object-top"
+          sizes="(max-width: 1024px) 100vw, 560px"
+        />
       </div>
+      <p className="mt-3 text-xs leading-5 text-zinc-400">
+        Screenshot from the product demonstration. Demo workspace data is illustrative.
+      </p>
     </div>
   );
 }

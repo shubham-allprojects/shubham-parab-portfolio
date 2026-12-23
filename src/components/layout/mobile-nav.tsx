@@ -1,8 +1,8 @@
 "use client";
 
 import { Download, Menu, X } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { SectionLink } from "@/components/shared/section-link";
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -42,10 +42,10 @@ export function MobileNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 flex h-[var(--header-height)] items-center justify-between border-b border-border bg-bg/90 px-4 backdrop-blur-md lg:hidden">
-        <Link href="/#home" className="font-semibold text-text">
+      <header className="sticky top-0 z-50 flex h-[var(--header-height)] items-center justify-between border-b border-border bg-bg/92 px-4 backdrop-blur-md lg:hidden">
+        <SectionLink href="/#home" className="inline-flex min-h-11 items-center font-semibold text-text">
           {siteConfig.name}
-        </Link>
+        </SectionLink>
         <button
           ref={triggerRef}
           type="button"
@@ -88,10 +88,10 @@ export function MobileNav() {
                 <span className="sr-only">Close navigation</span>
               </button>
             </div>
-            <nav className="mt-6 flex-1" aria-label="Mobile">
+            <nav className="mt-5 flex-1 overflow-y-auto" aria-label="Mobile">
               <NavLinks activeId={activeId} onNavigate={() => setOpen(false)} />
             </nav>
-            <div className="space-y-4">
+            <div className="space-y-3 border-t border-border pt-4">
               <ThemeToggle compact />
               <ButtonLink
                 href={siteConfig.resumePath}

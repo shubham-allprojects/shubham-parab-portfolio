@@ -1,15 +1,11 @@
 import dynamic from "next/dynamic";
 import { AboutSection } from "@/features/about/about-section";
+import { ExperienceSection } from "@/features/experience/experience-section";
 import { HeroSection } from "@/features/hero/hero-section";
 import { ProjectsSection } from "@/features/projects/projects-section";
 
 const SkillsSection = dynamic(() =>
   import("@/features/skills/skills-section").then((mod) => mod.SkillsSection),
-);
-const ExperienceSection = dynamic(() =>
-  import("@/features/experience/experience-section").then(
-    (mod) => mod.ExperienceSection,
-  ),
 );
 const ArchitectureSection = dynamic(() =>
   import("@/features/architecture/architecture-section").then(

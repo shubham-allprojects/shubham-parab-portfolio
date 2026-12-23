@@ -1,29 +1,30 @@
-import Image from "next/image";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { professionalSummary } from "@/data/resume";
 import { HeroVisual } from "./hero-visual";
 
+const facts = [
+  ["4.3+", "Years of experience"],
+  ["React + Java", "Full stack delivery"],
+  ["Enterprise", "RBAC and workflows"],
+] as const;
+
 export function HeroSection() {
   return (
-    <section id="home" className="section-shell px-5 py-12 sm:px-8 lg:py-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent">
-            Full Stack Engineer
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-text sm:text-5xl lg:text-6xl">
-            Hi, I&apos;m {siteConfig.name}
+    <section id="home" className="section-shell hero-stage px-0 pb-16 pt-8 lg:pt-10">
+      <div className="page-container relative z-10 grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(18rem,0.92fr)] lg:gap-16">
+        <div className="reveal max-w-xl">
+          <p className="section-kicker">Full Stack Engineer</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-text sm:text-5xl">
+            {siteConfig.name}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-text-secondary">
+          <p className="mt-4 text-lg leading-8 text-text-secondary">
             Building scalable digital products through modern frontend engineering,
             backend development, and thoughtful software architecture.
           </p>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-text-muted">
-            {professionalSummary}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-3 text-sm leading-7 text-text-muted">{professionalSummary}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/#projects">
               View projects
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -41,13 +42,9 @@ export function HeroSection() {
               Get in touch
             </ButtonLink>
           </div>
-          <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {[
-              ["4.3+", "Years of experience"],
-              ["React + Java", "Full stack delivery"],
-              ["Enterprise", "RBAC and workflows"],
-            ].map(([value, label]) => (
-              <div key={label} className="rounded-2xl border border-border bg-surface px-4 py-3">
+          <dl className="mt-8 grid grid-cols-3 gap-2">
+            {facts.map(([value, label]) => (
+              <div key={label} className="surface-card px-3 py-3">
                 <dt className="text-xs text-text-muted">{label}</dt>
                 <dd className="mt-1 text-sm font-semibold text-text">{value}</dd>
               </div>
@@ -55,21 +52,11 @@ export function HeroSection() {
           </dl>
         </div>
 
-        <div className="grid gap-5">
-          <div className="overflow-hidden rounded-[1.5rem] border border-border bg-surface shadow-[var(--shadow)]">
-            <Image
-              src={siteConfig.profileImage}
-              alt="Portrait of Shubham Parab"
-              width={889}
-              height={1024}
-              priority
-              className="h-[28rem] w-full object-cover object-[center_18%]"
-              sizes="(max-width: 1024px) 100vw, 420px"
-            />
-          </div>
+        <div className="reveal w-full lg:justify-self-end">
           <HeroVisual />
         </div>
       </div>
+
     </section>
   );
 }

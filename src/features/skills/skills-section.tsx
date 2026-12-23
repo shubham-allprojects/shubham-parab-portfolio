@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { skillGroups } from "@/data/resume";
+import { skillGroups, skillNotes } from "@/data/resume";
 import { cn } from "@/lib/utils";
 
 export function SkillsSection() {
@@ -17,21 +17,23 @@ export function SkillsSection() {
   );
 
   return (
-    <section id="skills" className="section-shell px-5 py-16 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section id="skills" className="section-shell">
+      <div className="page-container">
         <SectionHeading
           eyebrow="Skills"
           title="Technology ecosystem"
           description="Only technologies listed on the resume or used in the documented projects."
         />
 
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
           {skillGroups.map((item) => (
             <button
               key={item.id}
               type="button"
+              role="tab"
+              aria-selected={activeGroup === item.id}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm",
+                "min-h-11 rounded-full border px-4 text-sm",
                 activeGroup === item.id
                   ? "border-accent bg-accent text-[#0b0b0d]"
                   : "border-border bg-surface text-text-secondary hover:text-text",
@@ -46,15 +48,15 @@ export function SkillsSection() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[1.5rem] border border-border bg-surface p-5">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="mt-5 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface lg:grid lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="p-4 sm:p-5">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {group.items.map((skill) => (
                 <button
                   key={skill}
                   type="button"
                   className={cn(
-                    "rounded-2xl border px-4 py-5 text-left text-sm transition-colors",
+                    "min-h-14 rounded-xl border px-3 py-3 text-left text-sm transition-colors",
                     activeSkill === skill
                       ? "border-accent bg-accent/10 text-text"
                       : "border-border bg-bg-secondary text-text-secondary hover:border-accent/40 hover:text-text",
@@ -66,14 +68,15 @@ export function SkillsSection() {
               ))}
             </div>
           </div>
-          <aside className="rounded-[1.5rem] border border-border bg-bg-secondary p-6">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              Selected
-            </p>
-            <h3 className="mt-3 text-2xl font-semibold">{activeSkill}</h3>
+          <aside className="border-t border-border bg-bg-secondary p-5 lg:border-l lg:border-t-0">
+            <p className="section-kicker">Selected</p>
+            <h3 className="mt-2 text-2xl font-semibold">{activeSkill}</h3>
             <p className="mt-3 text-sm leading-6 text-text-secondary">
-              Listed under {group.label.toLowerCase()} on the resume. No proficiency
-              score is claimed.
+              {skillNotes[activeSkill] ??
+                `Listed under ${group.label.toLowerCase()} on the resume.`}
+            </p>
+            <p className="mt-3 text-xs leading-5 text-text-muted">
+              No proficiency score is claimed for individual technologies.
             </p>
           </aside>
         </div>

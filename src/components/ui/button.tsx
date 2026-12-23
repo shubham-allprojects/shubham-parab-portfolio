@@ -1,10 +1,14 @@
+"use client";
+
 import { cva, type VariantProps } from "class-variance-authority";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { parseSectionHref } from "@/config/navigation";
+import { SectionLink } from "@/components/shared/section-link";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[transform,background-color,border-color,color] duration-200 ease-out disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-[var(--button-h)] items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[transform,background-color,border-color,color] duration-200 ease-out disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -72,6 +76,14 @@ export function ButtonLink({
       >
         {children}
       </a>
+    );
+  }
+
+  if (parseSectionHref(href)) {
+    return (
+      <SectionLink className={classes} href={href}>
+        {children}
+      </SectionLink>
     );
   }
 

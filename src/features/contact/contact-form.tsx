@@ -64,16 +64,16 @@ export function ContactForm() {
 
   return (
     <form
-      className="rounded-[1.5rem] border border-border bg-surface p-6"
+      className="surface-card p-5 sm:p-6"
       onSubmit={form.handleSubmit(onSubmit)}
       noValidate
     >
       <h3 className="text-xl font-semibold">Send a message</h3>
-      <p className="mt-2 text-sm text-text-secondary">
+      <p className="mt-2 text-sm leading-6 text-text-secondary">
         Recruiters and hiring managers can use this form or email directly.
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field
           label="Name"
           error={form.formState.errors.name?.message}
@@ -99,8 +99,8 @@ export function ContactForm() {
         </label>
         <textarea
           id="message"
-          rows={6}
-          className="mt-2 w-full rounded-2xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text"
+          rows={5}
+          className="mt-2 min-h-28 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text"
           aria-invalid={Boolean(form.formState.errors.message)}
           {...form.register("message")}
         />
@@ -114,11 +114,7 @@ export function ContactForm() {
         <input id="company" tabIndex={-1} autoComplete="off" {...form.register("company")} />
       </div>
 
-      <Button
-        type="submit"
-        className="mt-6"
-        disabled={status === "submitting"}
-      >
+      <Button type="submit" className="mt-5" disabled={status === "submitting"}>
         {status === "submitting" ? (
           <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
         ) : (
@@ -160,7 +156,7 @@ function Field({ label, error, id, ...props }: FieldProps) {
       </label>
       <input
         id={fieldId}
-        className="mt-2 w-full rounded-2xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text"
+        className="mt-2 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text"
         aria-invalid={Boolean(error)}
         {...props}
       />

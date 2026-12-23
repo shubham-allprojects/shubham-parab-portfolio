@@ -6,6 +6,17 @@ export type ProjectLink = {
   external: boolean;
 };
 
+export type ProjectPreview = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type ProjectScreenshot = ProjectPreview & {
+  caption: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -14,12 +25,7 @@ export type Project = {
   contribution: string;
   stack: string[];
   highlights: string[];
-  preview: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  preview: ProjectPreview;
   links: ProjectLink[];
   featured: boolean;
 };
@@ -51,10 +57,10 @@ export const projects: Project[] = [
       "API gateway in front of independently owned services",
     ],
     preview: {
-      src: "/assets/images/projects/nexflow/nexflow-logo.webp",
-      alt: "NEXFLOW product logo",
-      width: 640,
-      height: 360,
+      src: "/assets/images/projects/nexflow/dashboard-dark.webp",
+      alt: "NEXFLOW dashboard from the product demonstration, showing projects, tasks, and recent activity",
+      width: 1600,
+      height: 820,
     },
     links: [
       {
@@ -87,8 +93,8 @@ export const projects: Project[] = [
     preview: {
       src: "/assets/images/projects/uvxcel/uvxcel-home.webp",
       alt: "UVXCEL corporate website homepage",
-      width: 1440,
-      height: 900,
+      width: 1425,
+      height: 1452,
     },
     links: [
       {
@@ -98,6 +104,65 @@ export const projects: Project[] = [
       },
     ],
     featured: false,
+  },
+];
+
+export const nexflowScreenshots: ProjectScreenshot[] = [
+  {
+    src: "/assets/images/projects/nexflow/dashboard.webp",
+    alt: "NEXFLOW light-theme dashboard with project totals, open tasks, and recent activity",
+    caption: "Dashboard",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/organization.webp",
+    alt: "NEXFLOW organization overview with member, team, project, and task counts",
+    caption: "Organization",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/projects.webp",
+    alt: "NEXFLOW projects list with search, filters, and project status",
+    caption: "Projects",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/tasks.webp",
+    alt: "NEXFLOW tasks list with priority, status, assignee, and due date",
+    caption: "Tasks",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/calendar.webp",
+    alt: "NEXFLOW calendar month view with scheduled reviews and upcoming events",
+    caption: "Calendar",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/roles.webp",
+    alt: "NEXFLOW roles and permissions screen from the product demonstration",
+    caption: "Roles and permissions",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/dashboard-dark.webp",
+    alt: "NEXFLOW dark-theme dashboard from the product demonstration",
+    caption: "Dark theme dashboard",
+    width: 1600,
+    height: 820,
+  },
+  {
+    src: "/assets/images/projects/nexflow/tasks-dark.webp",
+    alt: "NEXFLOW dark-theme tasks list from the product demonstration",
+    caption: "Dark theme tasks",
+    width: 1600,
+    height: 820,
   },
 ];
 

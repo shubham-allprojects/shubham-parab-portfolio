@@ -59,7 +59,7 @@ Dark theme is the default. Light and system themes are also supported. Tokens li
 
 ## Asset management
 
-Keep only the supplied photograph, resume PDF, NEXFLOW logo, and a real UVXCEL screenshot. Do not add generated mockups as if they were product screenshots.
+Keep the supplied photograph, resume PDF, NEXFLOW logo, genuine NEXFLOW demonstration screenshots, and a real UVXCEL screenshot. Do not add generated mockups as if they were product screenshots. The full NEXFLOW demo video stays on the external demonstration link and is not stored in this repository.
 
 ## Testing
 
