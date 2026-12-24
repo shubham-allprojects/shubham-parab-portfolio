@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ProjectsBoard } from "./projects-board";
+import { ProjectsBoardLoader } from "./projects-board-loader";
+import { ProjectsBoardStatic } from "./projects-board-static";
 
 export function ProjectsSection() {
   return (
@@ -11,7 +12,7 @@ export function ProjectsSection() {
           title="Selected work"
           description="NEXFLOW is the flagship engineering project. UVXCEL is the live website. DMS is listed because it appears on the resume."
         />
-        <ProjectsBoard />
+        <ProjectsBoardLoader fallback={<ProjectsBoardStatic />} />
       </div>
     </section>
   );

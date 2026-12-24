@@ -1,11 +1,11 @@
-import { Download, Mail, Phone } from "lucide-react";
+import { Download } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
-import { CopyValue } from "@/components/shared/copy-value";
 import { RevealOnScroll } from "@/components/shared/scroll-reveal-root";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ButtonLink } from "@/components/ui/button";
-import { ContactForm } from "./contact-form";
+import { ContactFormLoader, ContactMethodsLoader } from "./contact-loaders";
+import { ContactFormStatic } from "./contact-form-static";
+import { ContactMethodsStatic } from "./contact-methods-static";
 
 export function ContactSection() {
   return (
@@ -18,38 +18,9 @@ export function ContactSection() {
             title="Let's build something impactful together"
             description="Open to Full Stack Developer and Java + React opportunities."
           />
-          <div className="mt-6 space-y-0" data-reveal="">
+          <div data-reveal="">
             <RevealOnScroll />
-            <CopyValue
-              href={`mailto:${siteConfig.email}`}
-              value={siteConfig.email}
-              label="Email"
-              icon={<Mail className="size-4 text-accent" aria-hidden="true" />}
-            />
-            <CopyValue
-              href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-              value={siteConfig.phone}
-              label="Phone number"
-              icon={<Phone className="size-4 text-accent" aria-hidden="true" />}
-            />
-            <a
-              href={siteConfig.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-12 items-center gap-3 border-t border-border text-sm hover:text-accent"
-            >
-              <LinkedinIcon className="size-4 text-accent" />
-              LinkedIn
-            </a>
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-12 items-center gap-3 border-y border-border text-sm hover:text-accent"
-            >
-              <GithubIcon className="size-4 text-accent" />
-              GitHub
-            </a>
+            <ContactMethodsLoader fallback={<ContactMethodsStatic />} />
           </div>
           <ButtonLink
             href={siteConfig.resumePath}
@@ -61,7 +32,7 @@ export function ContactSection() {
             Download resume
           </ButtonLink>
         </div>
-        <ContactForm />
+        <ContactFormLoader fallback={<ContactFormStatic />} />
       </div>
     </section>
   );

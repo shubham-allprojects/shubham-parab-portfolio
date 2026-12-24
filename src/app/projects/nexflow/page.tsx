@@ -5,10 +5,13 @@ import { siteConfig } from "@/config/site";
 import { BrowserFrame } from "@/components/shared/browser-frame";
 import { NexflowLogo } from "@/components/shared/nexflow-logo";
 import { ButtonLink } from "@/components/ui/button";
-import { CaseStudyArchitecture } from "@/features/projects/case-study-architecture";
+import { CaseStudyArchitectureLoader } from "@/features/projects/case-study-architecture-loader";
+import { CaseStudyArchitectureStatic } from "@/features/projects/case-study-architecture-static";
 import { StatusPanel } from "@/features/projects/case-study-lists";
-import { CaseStudyNotes } from "@/features/projects/case-study-notes";
-import { ScreenshotGallery } from "@/features/projects/screenshot-gallery";
+import { CaseStudyNotesLoader } from "@/features/projects/case-study-notes-loader";
+import { CaseStudyNotesStatic } from "@/features/projects/case-study-notes-static";
+import { ScreenshotGalleryLoader } from "@/features/projects/screenshot-gallery-loader";
+import { ScreenshotGalleryStatic } from "@/features/projects/screenshot-gallery-static";
 import { nexflowCaseStudy, nexflowScreenshots, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -26,7 +29,7 @@ export default function NexflowCaseStudyPage() {
   return (
     <article className="section-shell case-study-shell case-study-stage" data-defer-atmosphere="">
       <div className="page-container relative max-w-5xl">
-        <ButtonLink href="/#projects" variant="ghost" className="px-0">
+        <ButtonLink href="/#projects" variant="ghost" padding="none">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to projects
         </ButtonLink>
@@ -88,13 +91,19 @@ export default function NexflowCaseStudyPage() {
             workspace shown is demo data and is not presented as production metrics.
             Select a screen to enlarge it.
           </p>
-          <ScreenshotGallery
+          <ScreenshotGalleryLoader
             screenshots={nexflowScreenshots}
             label="NEXFLOW product screens"
+            fallback={
+              <ScreenshotGalleryStatic
+                screenshots={nexflowScreenshots}
+                label="NEXFLOW product screens"
+              />
+            }
           />
         </section>
 
-        <CaseStudyArchitecture />
+        <CaseStudyArchitectureLoader fallback={<CaseStudyArchitectureStatic />} />
 
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           <StatusPanel
@@ -109,7 +118,7 @@ export default function NexflowCaseStudyPage() {
           />
         </div>
 
-        <CaseStudyNotes />
+        <CaseStudyNotesLoader fallback={<CaseStudyNotesStatic />} />
 
         {project ? (
           <div className="mt-8 border-t border-border pt-6">

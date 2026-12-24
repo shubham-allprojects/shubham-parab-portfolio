@@ -51,10 +51,6 @@ export const siteConfig = {
         dark: "/assets/images/dark/skills-atmosphere.webp",
         light: "/assets/images/light/skills-atmosphere.webp",
       },
-      experience: {
-        dark: "/assets/images/dark/experience-atmosphere.webp",
-        light: "/assets/images/light/experience-atmosphere.webp",
-      },
       projects: {
         dark: "/assets/images/dark/projects-atmosphere.webp",
         light: "/assets/images/light/projects-atmosphere.webp",

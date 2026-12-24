@@ -6,7 +6,7 @@ import { Carousel } from "@/components/ui/carousel";
 import { Dialog } from "@/components/ui/dialog";
 import type { ProjectScreenshot } from "@/data/projects";
 
-type ScreenshotGalleryProps = {
+export type ScreenshotGalleryProps = {
   screenshots: readonly ProjectScreenshot[];
   label?: string;
 };

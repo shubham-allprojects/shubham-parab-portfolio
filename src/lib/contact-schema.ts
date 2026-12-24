@@ -1,4 +1,7 @@
 import { z } from "zod";
+import type { ContactInput } from "./contact-validate";
+
+export type { ContactInput };
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Enter your name.").max(80, "Name is too long."),
@@ -15,5 +18,3 @@ export const contactSchema = z.object({
     .max(4000, "Message is too long."),
   company: z.string().max(0).optional(),
 });
-
-export type ContactInput = z.infer<typeof contactSchema>;

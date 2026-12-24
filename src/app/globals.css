@@ -46,7 +46,6 @@
   --hero-atmosphere: url("/assets/images/dark/hero-atmosphere.webp");
   --about-atmosphere: url("/assets/images/dark/about-atmosphere.webp");
   --skills-atmosphere: url("/assets/images/dark/skills-atmosphere.webp");
-  --experience-atmosphere: url("/assets/images/dark/experience-atmosphere.webp");
   --projects-atmosphere: url("/assets/images/dark/projects-atmosphere.webp");
   --case-study-atmosphere: url("/assets/images/dark/case-study-atmosphere.webp");
   --contact-arc: url("/assets/images/dark/contact-arc.webp");
@@ -77,7 +76,6 @@
   --hero-atmosphere: url("/assets/images/light/hero-atmosphere.webp");
   --about-atmosphere: url("/assets/images/light/about-atmosphere.webp");
   --skills-atmosphere: url("/assets/images/light/skills-atmosphere.webp");
-  --experience-atmosphere: url("/assets/images/light/experience-atmosphere.webp");
   --projects-atmosphere: url("/assets/images/light/projects-atmosphere.webp");
   --case-study-atmosphere: url("/assets/images/light/case-study-atmosphere.webp");
   --contact-arc: url("/assets/images/light/contact-arc.webp");
@@ -105,7 +103,6 @@
   --hero-atmosphere: url("/assets/images/dark/hero-atmosphere.webp");
   --about-atmosphere: url("/assets/images/dark/about-atmosphere.webp");
   --skills-atmosphere: url("/assets/images/dark/skills-atmosphere.webp");
-  --experience-atmosphere: url("/assets/images/dark/experience-atmosphere.webp");
   --projects-atmosphere: url("/assets/images/dark/projects-atmosphere.webp");
   --case-study-atmosphere: url("/assets/images/dark/case-study-atmosphere.webp");
   --contact-arc: url("/assets/images/dark/contact-arc.webp");
@@ -456,7 +453,6 @@ body {
 .hero-stage::after,
 .about-stage::after,
 .skills-stage::after,
-.experience-stage::after,
 .projects-stage::after,
 .case-study-stage::after,
 .contact-stage::after,
@@ -474,7 +470,6 @@ body {
 .dark .hero-stage::after,
 .dark .about-stage::after,
 .dark .skills-stage::after,
-.dark .experience-stage::after,
 .dark .projects-stage::after,
 .dark .case-study-stage::after,
 .dark .contact-stage::after,
@@ -492,7 +487,6 @@ body {
 
 .about-stage::after,
 .skills-stage::after,
-.experience-stage::after,
 .projects-stage::after,
 .case-study-stage::after,
 .contact-stage::after,
@@ -510,12 +504,6 @@ body {
   background-image: var(--skills-atmosphere);
   background-position: right center;
   opacity: 0.5;
-}
-
-.experience-stage[data-atmosphere="on"]::after {
-  background-image: var(--experience-atmosphere);
-  background-position: left center;
-  opacity: 0.42;
 }
 
 .projects-stage[data-atmosphere="on"]::after {

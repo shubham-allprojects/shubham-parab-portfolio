@@ -5,7 +5,7 @@ import { experience, experienceTermHelp } from "@/data/experience";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="section-shell section-band experience-stage" data-defer-atmosphere="">
+    <section id="experience" className="section-shell section-band experience-stage">
       <div className="page-container">
         <SectionHeading
           index="04"

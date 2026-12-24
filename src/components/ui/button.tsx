@@ -8,7 +8,7 @@ import { SectionLink } from "@/components/shared/section-link";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-[var(--button-h)] items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[transform,background-color,border-color,color] duration-200 ease-out disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-[var(--button-h)] items-center justify-center gap-2 rounded-full text-sm font-medium transition-[transform,background-color,border-color,color] duration-200 ease-out disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -18,9 +18,14 @@ const buttonVariants = cva(
           "border border-border bg-surface text-text hover:border-accent/50 hover:text-accent hover:shadow-[var(--shadow-soft)]",
         ghost: "text-text-secondary hover:bg-surface hover:text-text",
       },
+      padding: {
+        default: "px-5",
+        none: "px-0",
+      },
     },
     defaultVariants: {
       variant: "primary",
+      padding: "default",
     },
   },
 );
@@ -46,13 +51,14 @@ type ButtonLinkProps = CommonProps & {
 export function Button({
   className,
   variant,
+  padding,
   magnetic = false,
   children,
   ...props
 }: ButtonProps) {
   return (
     <button
-      className={cn(buttonVariants({ variant }), className)}
+      className={cn(buttonVariants({ variant, padding }), className)}
       data-magnetic={magnetic ? "true" : undefined}
       {...props}
     >
@@ -64,13 +70,14 @@ export function Button({
 export function ButtonLink({
   className,
   variant,
+  padding,
   href,
   external,
   download,
   magnetic = false,
   children,
 }: ButtonLinkProps) {
-  const classes = cn(buttonVariants({ variant }), className);
+  const classes = cn(buttonVariants({ variant, padding }), className);
   const magneticAttr = magnetic ? "true" : undefined;
 
   if (external || download) {

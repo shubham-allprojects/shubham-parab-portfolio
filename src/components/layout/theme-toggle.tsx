@@ -48,8 +48,10 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
             aria-checked={selected}
             aria-label={`${option.label} theme`}
             className={cn(
-              "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs text-text-secondary transition-colors",
-              selected ? "bg-accent text-[#0b0b0d]" : "hover:text-text",
+              "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs transition-colors",
+              selected
+                ? "bg-accent text-[#0b0b0d]"
+                : "text-text-secondary hover:text-text",
             )}
             onClick={() => setTheme(option.value)}
           >
