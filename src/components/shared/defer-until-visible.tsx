@@ -24,17 +24,21 @@ export function DeferredLoader<P extends object>({
   props,
 }: DeferredLoaderProps<P>) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const startedRef = useRef(false);
   const [Loaded, setLoaded] = useState<ComponentType<P> | null>(null);
 
   useEffect(() => {
+    if (Loaded) {
+      return;
+    }
+
     let cancelled = false;
+    let started = false;
 
     const start = () => {
-      if (startedRef.current) {
+      if (started) {
         return;
       }
-      startedRef.current = true;
+      started = true;
       void load().then((component) => {
         if (!cancelled) {
           setLoaded(() => component);
@@ -84,7 +88,7 @@ export function DeferredLoader<P extends object>({
       node?.removeEventListener("focusin", onIntent);
       window.removeEventListener("hashchange", onHashChange);
     };
-  }, [eager, hashId, load]);
+  }, [Loaded, eager, hashId, load]);
 
   return (
     <div ref={rootRef}>

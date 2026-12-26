@@ -123,11 +123,7 @@ export function CaseStudyArchitectureStatic() {
       <aside className="architecture-details glass-card mt-6 p-5">
         <p className="section-kicker">{architectureStatusLabel[selected.status]}</p>
         <h3 className="mt-2 text-xl font-semibold tracking-tight">{selected.label}</h3>
-        <div
-          className="architecture-details__body panel-scroll"
-          tabIndex={0}
-          aria-label={`${selected.label} details`}
-        >
+        <div className="architecture-details__body">
           <p className="panel-swap max-w-3xl text-sm leading-7 text-text-secondary">
             {selected.responsibility}
           </p>

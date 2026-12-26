@@ -1,5 +1,4 @@
 import {
-  architectureNodes,
   architectureRequestPath,
   architectureRuntime,
   architectureStatusLabel,
@@ -26,22 +25,16 @@ function requestStepId(selected: ArchitectureNode) {
 
 export function ArchitectureSupport({ selected }: { selected: ArchitectureNode }) {
   const activeStep = requestStepId(selected);
-  const counts = {
-    implemented: architectureNodes.filter((node) => node.status === "implemented")
-      .length,
-    prepared: architectureNodes.filter((node) => node.status === "prepared").length,
-    planned: architectureNodes.filter((node) => node.status === "planned").length,
-  };
 
   return (
     <div className="architecture-support">
-      <section className="glass-card p-4">
+      <section className="glass-card p-5">
         <p className="section-kicker">Request path</p>
-        <p className="mt-2 text-sm leading-6 text-text-secondary">
+        <p className="mt-2.5 text-sm leading-6 text-text-secondary">
           The Next.js frontend talks to backend services through the API gateway.
           Each service owns its PostgreSQL data.
         </p>
-        <ol className="architecture-path mt-3">
+        <ol className="architecture-path mt-4">
           {architectureRequestPath.map((step, index) => {
             const active = activeStep === step.id;
             const label =
@@ -73,27 +66,9 @@ export function ArchitectureSupport({ selected }: { selected: ArchitectureNode }
         ) : null}
       </section>
 
-      <section className="glass-card p-4">
-        <p className="section-kicker">Implementation snapshot</p>
-        <dl className="architecture-counts mt-3">
-          <div>
-            <dt>Implemented</dt>
-            <dd>{counts.implemented}</dd>
-          </div>
-          <div>
-            <dt>Prepared locally</dt>
-            <dd>{counts.prepared}</dd>
-          </div>
-          <div>
-            <dt>Planned</dt>
-            <dd>{counts.planned}</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section className="glass-card p-4">
+      <section className="glass-card p-5">
         <p className="section-kicker">Local and production</p>
-        <dl className="architecture-runtime mt-3">
+        <dl className="architecture-runtime mt-3.5">
           {architectureRuntime.map((item) => (
             <div key={item.id}>
               <dt>{item.label}</dt>

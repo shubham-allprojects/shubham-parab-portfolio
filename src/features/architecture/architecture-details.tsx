@@ -21,13 +21,6 @@ export function ArchitectureDetails({
   className,
 }: ArchitectureDetailsProps) {
   const localRef = useRef<HTMLElement | null>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (bodyRef.current) {
-      bodyRef.current.scrollTop = 0;
-    }
-  }, [selected.id]);
 
   useEffect(() => {
     if (highlightCount === 0) {
@@ -64,12 +57,7 @@ export function ArchitectureDetails({
       >
         {selected.label}
       </h3>
-      <div
-        ref={bodyRef}
-        className="architecture-details__body panel-scroll"
-        tabIndex={0}
-        aria-label={`${selected.label} details`}
-      >
+      <div className="architecture-details__body">
         <p key={selected.id} className="panel-swap max-w-3xl text-sm leading-7 text-text-secondary">
           {selected.responsibility}
         </p>
